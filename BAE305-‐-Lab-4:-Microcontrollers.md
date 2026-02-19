@@ -116,12 +116,12 @@ The goal of this laboratory experiment is to ...
 
 # Discussion  
 ### **Discussion Question 1:**
-**Your LED flashes with a delay from the uploaded code. Decrease this delay (after both write instructions) until the LED just stops blinking—that is until the light is still blinking but appears to stay constantly illuminated. What is the value of your delay now? What field may this “persistence of vision” play a greater role in? **  
+**Your LED flashes with a delay from the uploaded code. Decrease this delay (after both write instructions) until the LED just stops blinking—that is until the light is still blinking but appears to stay constantly illuminated. What is the value of your delay now? What field may this “persistence of vision” play a greater role in?**  
 
 
 
 ### **Discussion Question 2:**  
-**What is the difference between an analog and a digital signal? Digital signals have steps, whereas analog signals are smooth and continuous. List a few examples of real-world examples that can be described by an analog signal. Likewise, what are the two states which can be conveyed by a digital signal? What happens to the Serial Monitor Refresh rate as you move the potentiometer to control the LED blinking time? 
+**What is the difference between an analog and a digital signal? Digital signals have steps, whereas analog signals are smooth and continuous. List a few examples of real-world examples that can be described by an analog signal. Likewise, what are the two states which can be conveyed by a digital signal? What happens to the Serial Monitor Refresh rate as you move the potentiometer to control the LED blinking time?** 
 
 
 
