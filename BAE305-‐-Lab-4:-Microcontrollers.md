@@ -43,7 +43,6 @@ A microcontroller acts as the “brain” of an embedded system. By combining ha
 5. Uploaded the program.
 6. Connected a 330 Ω resistor and LED in series to Pin 13 and Ground.
 
-
 ---
 
 ## Major Program Sections
