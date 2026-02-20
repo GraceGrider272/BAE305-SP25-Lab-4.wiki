@@ -12,7 +12,7 @@ The purpose of this laboratory experiment was to introduce the fundamentals of m
 
 The experiment focused on blinking and timing control of an LED, reading analog inputs, converting analog signals to digital values, and using Pulse Width Modulation (PWM) to simulate analog output.
 
-A microcontroller acts as the “brain” of an embedded system. By combining hardware (LEDs, resistors, potentiometers, photoresistors) with software (Arduino code), we were able to observe how digital systems interact with real-world analog signals.
+A microcontroller acts as the “brain” of an embedded system. By combining hardware (LEDs, resistors, potentiometers, photoresistors) with software (Arduino code), we observed how digital systems interact with real-world analog signals.
 
 ---
 
@@ -41,7 +41,7 @@ A microcontroller acts as the “brain” of an embedded system. By combining ha
 3. Selected the correct COM port.
 4. Opened: `File → Examples → Basics → Blink`
 5. Uploaded the program.
-6. Connected a 330 Ω resistor and LED in series to Pin 13 and Ground.
+6. Connected a 330 Ω resistor and an LED in series to Pin 13 and Ground.
 
 ---
 
@@ -64,7 +64,7 @@ void loop() {
 
 * **Declarations** – Define pin numbers and variables (if needed).
 * **setup()** – Runs once at startup. Initializes pin 13 as an output.
-* **loop()** – Runs repeatedly. Turns LED on and off with delays.
+* **loop()** – Runs repeatedly. Turns the LED on and off with delays.
 
 
 ---
@@ -104,7 +104,7 @@ This forms a voltage divider.
 
 ## PWM Concept
 
-PWM simulates analog output by switching a digital signal ON and OFF rapidly. The brightness depends on the duty cycle.
+PWM simulates an analog output by rapidly switching a digital signal ON and OFF. The brightness depends on the duty cycle.
 
 We used:
 
@@ -118,7 +118,7 @@ analogWrite(pin, value);
 
 # Part 1 – Blinking an LED
 
-The Blink program turns the LED ON for one second and OFF for one second continuously.
+The Blink program turns the LED ON for 1 second and OFF for 1 second, repeating this cycle continuously.
 
 # Part 2 – Controlling LED with Potentiometer
 
@@ -197,9 +197,9 @@ void loop() {
 # Discussion
 
 ### **Discussion Question 1:**
-**Your LED flashes with a delay from the uploaded code. Decrease this delay (after both write instructions) until the LED just stops blinking—that is until the light is still blinking but appears to stay constantly illuminated. What is the value of your delay now? What field may this “persistence of vision” play a greater role in?**  
+**Your LED flashes with a delay from the uploaded code. Decrease this delay (after both write instructions) until the LED just stops blinking—that is, until the light is still blinking but appears to stay constantly illuminated. What is the value of your delay now? What field may this “persistence of vision” play a greater role in?**  
 
-For this persistence of vision experiment, we reduced both delay values from 1000 ms down to 10 ms by changing the delay time code seen in Part 1.
+For this persistence of vision experiment, we reduced both delay values from 1000 ms to 10 ms by changing the delay time code from Part 1.
 
 * Delay per state: 10 ms
 * Total period: 20 ms
@@ -214,7 +214,7 @@ Furthermore, persistence of vision plays a major role in gaming displays, movie 
 
 Analog signals are continuous (smooth variations), whereas digital signals have discrete steps (typically 0 or 1).
 
-Some real-world analog examples include temperature, time, light brightness, sound, and length. The two states conveyed by a digital signal include HIGH (1) and LOW (0).
+Some real-world analog examples include temperature, time, light brightness, sound, and length. The two states of a digital signal are HIGH (1) and LOW (0).
 
 As the potentiometer was rotated:
 
@@ -232,7 +232,7 @@ The LED turns ON when light is blocked, and consequently turns OFF when light re
 **Connect the oscilloscope to the LED pin and observe and record what happens to the signal and the LED brightness when you turn the knob of the potentiometer.**
 
 
-As the potentiometer increased, duty cycle increased. Additionally, frequency remained constant and pulse width increased with brightness. The LED brightness appeared smooth and continuous rather than stepped. This demonstrates how PWM simulates an analog voltage without using a true digital-to-analog converter.
+As the potentiometer increased, the duty cycle increased. Additionally, frequency remained constant, and pulse width increased with brightness. The LED brightness appeared smooth and continuous rather than stepped. This demonstrates how PWM simulates an analog voltage without using a true digital-to-analog converter.
 
 ---
 
