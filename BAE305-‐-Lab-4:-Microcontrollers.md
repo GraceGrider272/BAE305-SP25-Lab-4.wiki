@@ -1,6 +1,6 @@
 # Lab 4 – The Brain: Microcontrollers
 
-**Group Members:** Logen Dykes, Grace Grider
+**Group Members:** Logen Dykes, Katelyn Grider
 
 **Date Submitted:** February 23, 2026
 
