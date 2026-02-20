@@ -43,6 +43,8 @@ A microcontroller acts as the “brain” of an embedded system. By combining ha
 5. Uploaded the program.
 6. Connected a 330 Ω resistor and an LED in series to Pin 13 and Ground.
 
+![IMG_9564](https://github.com/user-attachments/assets/fe9ffb08-c24d-4627-acd6-de284929f404)
+>Circuit showing illuminated LED  
 ---
 
 ### Major Program Sections
@@ -82,6 +84,8 @@ void loop() {
 3. Opened: `Examples → Basics → AnalogReadSerial`
 4. Verified baud rate: 9600 bps
 
+![IMG_9566](https://github.com/user-attachments/assets/448af6c1-4030-485f-88dc-cc5f6c7de436)
+> Circuit showing illuminated LED contolled by a potentiometer 
 
 ---
 
@@ -94,6 +98,12 @@ void loop() {
 * Photoresistor → Node
 * Node → A0
 * Node → 10kΩ resistor → GND
+
+![IMG_9573](https://github.com/user-attachments/assets/11f3dd31-d6e4-4d48-b22e-3992948d2c25)
+> Circuit showing illuminated LED with Photoresistor 
+
+![IMG_9572](https://github.com/user-attachments/assets/20d1542c-5407-4b1d-a5c1-de581184b1d9)
+> Circut showing unilluminated LED with Photoresistor 
 
 This forms a voltage divider.
 
@@ -208,13 +218,13 @@ $$
 f = 1/T = 1/0.020s =50 Hz
 $$
 
-At approximately 50 Hz, the LED appeared continuously illuminated due to persistence of vision. At this frequency, the human eye can no longer distinguish the individual flashes and insteat pereives steady light. 
+At approximately 50 Hz, the LED appeared continuously illuminated due to persistence of vision. At this frequency, the human eye can no longer distinguish the individual flashes and instead perceives steady light. 
 
-Persistence of vision plays a major role in fields such as video displays, gaming monitors, LED signage, and motuion picture projection, where rapidly changing images appear smooth and continuous to the viewer. 
+Persistence of vision plays a major role in fields such as video displays, gaming monitors, LED signage, and motion picture projection, where rapidly changing images appear smooth and continuous to the viewer. 
 
 ### Discussion Question 2:  
 
-Analog signals vary continuously and can take on any value within a range, producing smooth changes over time. In contrast, digital signals are discrete and represent information using distrnct levels. 
+Analog signals vary continuously and can take on any value within a range, producing smooth changes over time. In contrast, digital signals are discrete and represent information using distinct levels. 
 
 Examples of real-world analog signals include:
 * Temperature
@@ -226,25 +236,28 @@ A digital signal conveys two primary states:
 * HIGH (1)
 * LOW (0)
 
-As the potentiometer was rotated, the analog input value changed from approcimately 0 (fully left) to approximately 1023 (fully right). Because this value was used to set the loop delay time, increasing the potentiometer position increased the delay between LED state changes. As a result, the Serial Monitor updated more slowly at higher delay values and more quickly at lower delay values. 
+As the potentiometer was rotated, the analog input value changed from approximately 0 (fully left) to approximately 1023 (fully right). Because this value was used to set the loop delay time, increasing the potentiometer position increased the delay between LED state changes. As a result, the Serial Monitor updated more slowly at higher delay values and more quickly at lower delay values. 
 
 ### Discussion Question 3:
 
-The LED respones apperaed nearly immediate when the light was blocked and when it was restored; however, the response was not turely instantaneous. The microcontroller continusosuly samples the analog input inside the loop, so the LED state only updayes once per loop cycle. 
+The LED response appeared nearly immediate when the light was blocked and restored; however, it was not truly instantaneous. The microcontroller continuously samples the analog input within the loop, so the LED state updates only once per loop cycle. 
 
 Small delays can occur due to:
 
-* Analog-to-digutal conversion time 
-* Program loop timeing 
+* Analog-to-digital conversion time 
+* Program loop timing 
 * Minor fluctuations in the photoresist reading near the threshold 
 
-Because the system lacks hysteresis, the LED may also exhibit slight flickering when the light level is close to the switching threshold. Overall, the respinse is fast enough to appear immdeiate to the human eye. 
+Because the system lacks hysteresis, the LED may exhibit slight flickering when the light level is near the switching threshold. Overall, the response is fast enough to appear immediate to the human eye. 
 
 ### Discussion Question 4:
 
 As the potentiometer increased, the  PWM duty cycle increased while the PWM frequency remained constant. The oscilloscope showed that the pulse width of the signal increased, meaning the signal stayed HIGH for a greater portion of each cycle. 
 
-Because the average voltage delivered to the LED increases with duty cycle, the LED brightness increased smoothly as the potentiometer was turned. Although the output is digital, pulse width modulation allows the mucrocuntroller to sumulate an analog output without using a tube digital-to-analog converter. 
+![IMG_9577](https://github.com/user-attachments/assets/d8fe3b08-a50c-4bac-b4f4-e7a7818e267c)
+>Oscilloscope results as seen in the lab 
+
+Because the average voltage delivered to the LED increases with duty cycle, the LED brightness increased smoothly as the potentiometer was turned. Although the output is digital, pulse-width modulation allows the microcontroller to simulate an analog output without using a digital-to-analog converter. 
 
 ---
 
