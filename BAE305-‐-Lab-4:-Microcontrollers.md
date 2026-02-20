@@ -1,12 +1,12 @@
 # Lab 4 – The Brain: Microcontrollers
 
-**Group Members:** Logen Dykes, Katelyn Grider
+### Group Members: Logen Dykes, Katelyn Grider
 
-**Date Submitted:** February 23, 2026
+### Date Submitted: February 23, 2026
 
 ---
 
-# Introduction
+## Introduction
 
 The purpose of this laboratory experiment was to introduce the fundamentals of microcontrollers using the Arduino platform. In this lab, we used the SparkFun RedBoard and the Arduino IDE to write and upload programs to control electronic components.
 
@@ -16,9 +16,9 @@ A microcontroller acts as the “brain” of an embedded system. By combining ha
 
 ---
 
-# Methods
+## Methods
 
-## Equipment
+### Equipment
 
 * SparkFun RedBoard
 * Breadboard
@@ -32,9 +32,9 @@ A microcontroller acts as the “brain” of an embedded system. By combining ha
 
 ---
 
-# Part 1 – Blinking an LED
+## Part 1 – Blinking an LED
 
-## Procedure
+### Procedure
 
 1. Connected the RedBoard to the computer via USB.
 2. Selected **Tools → Board → Arduino Uno**.
@@ -45,7 +45,7 @@ A microcontroller acts as the “brain” of an embedded system. By combining ha
 
 ---
 
-## Major Program Sections
+### Major Program Sections
 
 ```cpp
 void setup() {
@@ -60,7 +60,7 @@ void loop() {
 }
 ```
 
-### Program Structure Explanation
+**Program Structure Explanation**
 
 * **Declarations** – Define pin numbers and variables (if needed).
 * **setup()** – Runs once at startup. Initializes pin 13 as an output.
@@ -69,9 +69,9 @@ void loop() {
 
 ---
 
-# Part 2 – Controlling LED with Potentiometer
+## Part 2 – Controlling LED with Potentiometer
 
-## Procedure
+### Procedure
 
 1. Kept LED circuit connected.
 2. Connected potentiometer:
@@ -86,9 +86,9 @@ void loop() {
 ---
 
 
-# Part 3 – LED with Photoresistor (Night Light)
+## Part 3 – LED with Photoresistor (Night Light)
 
-## Circuit
+### Circuit
 
 * 5V → Photoresistor
 * Photoresistor → Node
@@ -100,9 +100,9 @@ This forms a voltage divider.
 
 ---
 
-# Part 4 – LED Dimmer Using PWM
+## Part 4 – LED Dimmer Using PWM
 
-## PWM Concept
+### PWM Concept
 
 PWM simulates an analog output by rapidly switching a digital signal ON and OFF. The brightness depends on the duty cycle.
 
@@ -116,13 +116,13 @@ analogWrite(pin, value);
 
 # Results
 
-# Part 1 – Blinking an LED
+## Part 1 – Blinking an LED
 
 The Blink program turns the LED ON for 1 second and OFF for 1 second, repeating this cycle continuously.
 
-# Part 2 – Controlling LED with Potentiometer
+## Part 2 – Controlling LED with Potentiometer
 
-## Modified Code to Control Blink Rate
+### Modified Code to Control Blink Rate
 
 ```cpp
 int sensorValue = 0;
@@ -143,9 +143,9 @@ void loop() {
 }
 ```
 
-# Part 3 – LED with Photoresistor (Night Light)
+## Part 3 – LED with Photoresistor (Night Light)
 
-## Code with if-else Statement
+### Code with if-else Statement
 
 ```cpp
 int lightValue = 0;
@@ -166,16 +166,16 @@ void loop() {
   }
 }
 ```
-## Observations
+### Observations
 
 Minimum and maximum values observed ranged approximately from:
 
 * Bright light: ~100–200
 * Dark: ~800–1023
 
-# Part 4 – LED Dimmer Using PWM
+## Part 4 – LED Dimmer Using PWM
 
-## PWM Code
+### PWM Code
 
 ```cpp
 int sensorValue = 0;
@@ -196,47 +196,59 @@ void loop() {
 
 # Discussion
 
-### **Discussion Question 1:**
-**Your LED flashes with a delay from the uploaded code. Decrease this delay (after both write instructions) until the LED just stops blinking—that is, until the light is still blinking but appears to stay constantly illuminated. What is the value of your delay now? What field may this “persistence of vision” play a greater role in?**  
+### Discussion Question 1:
 
-For this persistence of vision experiment, we reduced both delay values from 1000 ms to 10 ms by changing the delay time code from Part 1.
+For this persistence of vision experiment, both delay values were reduced from 1000ms to 10ms in the Part 1 code. 
 
 * Delay per state: 10 ms
 * Total period: 20 ms
 * Frequency: 50 Hz
 
-At approximately 50 Hz, the LED appeared continuously illuminated due to persistence of vision.
+$$
+f = 1/T = 1/0.020s =50 Hz
+$$
 
-Furthermore, persistence of vision plays a major role in gaming displays, movie screens, and LED displays. Rapid flashing at high frequency appears continuous to the human eye.
+At approximately 50 Hz, the LED appeared continuously illuminated due to persistence of vision. At this frequency, the human eye can no longer distinguish the individual flashes and insteat pereives steady light. 
 
-### **Discussion Question 2:**  
-**What is the difference between an analog and a digital signal? In your lab report, list a few examples of real-world examples that can be described by an analog signal. Likewise, what are the two states which can be conveyed by a digital signal? What happens to the Serial Monitor Refresh rate as you move the potentiometer to control the LED blinking time?**  
+Persistence of vision plays a major role in fields such as video displays, gaming monitors, LED signage, and motuion picture projection, where rapidly changing images appear smooth and continuous to the viewer. 
 
-Analog signals are continuous (smooth variations), whereas digital signals have discrete steps (typically 0 or 1).
+### Discussion Question 2:  
 
-Some real-world analog examples include temperature, time, light brightness, sound, and length. The two states of a digital signal are HIGH (1) and LOW (0).
+Analog signals vary continuously and can take on any value within a range, producing smooth changes over time. In contrast, digital signals are discrete and represent information using distrnct levels. 
 
-As the potentiometer was rotated:
+Examples of real-world analog signals include:
+* Temperature
+* Light intensity (brightness)
+* Sound waves
+* Length or position
 
-* Left → value near 0
-* Right → value near 1023
+A digital signal conveys two primary states:
+* HIGH (1)
+* LOW (0)
 
-This directly changed the loop delay time in milliseconds.
+As the potentiometer was rotated, the analog input value changed from approcimately 0 (fully left) to approximately 1023 (fully right). Because this value was used to set the loop delay time, increasing the potentiometer position increased the delay between LED state changes. As a result, the Serial Monitor updated more slowly at higher delay values and more quickly at lower delay values. 
 
-### **Discussion Question 3:**
-**Does the LED turn on immediately after blocking the light? What about when you remove the object blocking the light, does the LED turn off immediately? Why?**
+### Discussion Question 3:
 
-The LED turns ON when light is blocked, and consequently turns OFF when light returns. This response is immediate because the microcontroller continuously checks the analog input and updates the output accordingly.
+The LED respones apperaed nearly immediate when the light was blocked and when it was restored; however, the response was not turely instantaneous. The microcontroller continusosuly samples the analog input inside the loop, so the LED state only updayes once per loop cycle. 
 
-### **Discussion Question 4:**
-**Connect the oscilloscope to the LED pin and observe and record what happens to the signal and the LED brightness when you turn the knob of the potentiometer.**
+Small delays can occur due to:
 
+* Analog-to-digutal conversion time 
+* Program loop timeing 
+* Minor fluctuations in the photoresist reading near the threshold 
 
-As the potentiometer increased, the duty cycle increased. Additionally, frequency remained constant, and pulse width increased with brightness. The LED brightness appeared smooth and continuous rather than stepped. This demonstrates how PWM simulates an analog voltage without using a true digital-to-analog converter.
+Because the system lacks hysteresis, the LED may also exhibit slight flickering when the light level is close to the switching threshold. Overall, the respinse is fast enough to appear immdeiate to the human eye. 
+
+### Discussion Question 4:
+
+As the potentiometer increased, the  PWM duty cycle increased while the PWM frequency remained constant. The oscilloscope showed that the pulse width of the signal increased, meaning the signal stayed HIGH for a greater portion of each cycle. 
+
+Because the average voltage delivered to the LED increases with duty cycle, the LED brightness increased smoothly as the potentiometer was turned. Although the output is digital, pulse width modulation allows the mucrocuntroller to sumulate an analog output without using a tube digital-to-analog converter. 
 
 ---
 
 # Conclusion
 
-This laboratory successfully demonstrated how a microcontroller functions as the central processing unit of an embedded system. Through practical implementation, we explored digital output control, analog input reading, conditional logic, and PWM signal generation. The experiment also reinforced the relationship between hardware and software and demonstrated how digital systems can interface with analog real-world signals. Overall, this lab provided foundational knowledge essential for future embedded systems and control applications.
+This laboratory successfully demonstrated how a microcontroller functions as the central processing unit of an embedded system. Through hands-on implementation using the Arduino RedBoard, we explored digital output control by blinking an LED, analog input reading with a potentiometer and photoresist, contitional logic for automated control, and pulse width modulation (PWM) for LED dimming. The experiment also reinforced the relationship between hardware and software and illustrated how digital systems can effectively interface with analog real-world signals. Overall, this lab provided foundational knowledge essential for future embedded systems and control applications.
 
